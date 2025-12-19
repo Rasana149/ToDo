@@ -33,6 +33,25 @@ class TaskController extends Controller
         $task->delete();
         return back();
     }
+
+    public function trash()
+    {
+    $tasks = Task::onlyTrashed()->get();
+    return view('tasks.trash', compact('tasks'));
+    }
+
+    public function restore($id)
+    {
+    Task::withTrashed()->where('id', $id)->restore();
+    return redirect()->back()->with('success', 'Task restored successfully!');
+    }
+
+    public function forceDelete($id)
+    {
+    Task::withTrashed()->where('id', $id)->forceDelete();
+    return redirect()->back()->with('success', 'Task permanently deleted!');
+    }
+
 }
 
 
